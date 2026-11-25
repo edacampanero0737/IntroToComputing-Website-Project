@@ -8,7 +8,7 @@
 :root
 {
     --bg-header: transparent;
-    --bg-sectionGame: yellow;
+    --bg-section: navy;
     --bg-page: black;
     --bg-footer: green;
 }
@@ -57,7 +57,7 @@ header nav
  
 
     align-items: stretch;
-    
+
     padding: 0 10px 0 10px;
 
     position: relative;
@@ -83,7 +83,6 @@ header nav li
 
 .dropdown
 {
-    /* display: none; */
     display: grid;
     position: absolute;
     top: 100%;
@@ -97,10 +96,10 @@ header nav li
 
     background-color: #8a9096;
     border-radius: 0 0 8px 8px;
-    
-    opacity: 0;                  /* invisible */
-    visibility: hidden;          /* not clickable, hidden from screen readers */
-    transform: translateY(-8px); /* optional: starts slightly higher */
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
     transition: opacity 0.2s ease,
                 transform 0.2s ease,
                 visibility 0.2s;
@@ -229,13 +228,67 @@ body
 
 section.games
 {
+    position: relative;
+    background-color: var(--bg-section);
+    padding: 10px;
+}
+
+.slides
+{
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.slides::-webkit-scrollbar {display:none;}
+.slide
+{
+    flex: 0 0 100%;
+    scroll-snap-align: start;
     display: flex;
     justify-content: center;
-    background-color: yellow;
-    min-height: auto;
-    padding: 10px;
     gap: 10px;
 }
+
+.slideBtn
+{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+.prev { left: 15px; }
+.next { right: 15px; }
+
+.dots
+{
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding-top: 10px;
+}
+.dot
+{
+    width: 24px;
+    height: 6px;
+    padding: 0;
+    border: none;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+}
+.dot.active { background: white; }
+
 
 .game-icon
 {
@@ -281,8 +334,15 @@ section.games
     width: 30%;
 }
 
+/*FOR PHONE UI*/
 @media (max-width: 700px)
 {
+    .slide
+    {
+        flex-direction: column;
+        align-items: center;
+    }
+
     section.games
     {
         flex-direction: column;
