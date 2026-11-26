@@ -1,50 +1,3 @@
-// const gameIcon = document.querySelector(".game-icon");
-// const video = gameIcon.querySelector("video");
-//
-// // FOR MOUSE HOVER MOUSEENTER AND LEAVE
-// gameIcon.addEventListener("pointerenter", (event) =>
-// {
-//     if (event.pointerType === "mouse") video.play();
-// });
-// gameIcon.addEventListener("pointerleave", (event) =>
-// {
-//     if (event.pointerType === "mouse") video.pause();
-// });
-//
-// // FOR TOUCH / PEN
-// gameIcon.addEventListener("pointerup", (event) =>
-// {
-//     if (event.pointerType === "mouse") return;
-//     if (video.paused)
-//     {
-//         video.play();
-//         gameIcon.classList.add("playing");
-//     }
-//     else
-//     {
-//         video.pause();
-//         gameIcon.classList.remove("playing");
-//     }
-// })
-// // FOR TOUCH / PEN: TAPPING OUTSIDE STOPS THE VIDEO FROM PLAYING
-// document.addEventListener("pointerdown", (event) =>
-// {
-//     if (event.pointerType === "mouse") return;
-//     if (gameIcon.contains(event.target)) return;
-//
-//     video.pause();
-//     gameIcon.classList.remove("playing");
-// })
-//
-// const toggle = document.querySelector('.toggleNav');
-// const menu = document.querySelector('header nav ul');
-//
-// toggle.addEventListener('click', () =>
-// {
-//     menu.classList.toggle('open');
-// });
-
-
 // ===== VIDEO (works for every slide) =====
 document.querySelectorAll(".game-icon").forEach((gameIcon) =>
 {
@@ -142,4 +95,24 @@ const menu = document.querySelector("header nav ul");
 toggle.addEventListener("click", () =>
 {
     menu.classList.toggle("open");
+});
+
+const searchInput = document.querySelector("#anim-search");
+const clearBtn = document.querySelector(".search-clear");
+
+// keep focus on the input so the box doesn't collapse when you press ×
+clearBtn.addEventListener("mousedown", (event) =>
+{
+    event.preventDefault();
+});
+
+clearBtn.addEventListener("click", () =>
+{
+    searchInput.value = "";
+    searchInput.focus();
+});
+
+searchInput.addEventListener("blur", () =>
+{
+    searchInput.value = "";
 });

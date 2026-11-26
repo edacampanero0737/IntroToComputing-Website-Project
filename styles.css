@@ -50,20 +50,33 @@ header
     border-radius: 16px 16px 0 0;
 }
 
+.nav-wrapper
+{
+    display:flex;
+    align-items:stretch;
+    position:relative;
+    padding: 0 10px;
+    background-color:#242424;
+    min-height:40px;
+    border-radius:0 0 16px 16px;
+}
+
 header nav
 {
     display: flex;
-    justify-content: flex-start;
- 
-
     align-items: stretch;
+}
 
-    padding: 0 10px 0 10px;
-
-    position: relative;
-    background-color: gray;
-    min-height: 40px;
-    border-radius: 0 0 16px 16px;
+.toggleNav
+{
+    display: none;
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: black;
+    cursor: pointer;
+    padding: 0 15px;
+    background-color: transparent;
 }
 
 header nav ul
@@ -121,7 +134,6 @@ header nav li
 {
     .has-dropdown:hover > .dropdown
     {
-        /* display: grid; */
         opacity: 1;
         visibility: visible;
         transform: translateY(0);
@@ -157,39 +169,157 @@ header nav .dropdown a:hover
     background-color: #5c6269;
 }
 
-.toggleNav
+/*=====ANIMATED SEARCHBAR=====*/
+.searchBox
 {
-    display: none;
-    background: none;
-    border: none;
-    font-size: 28px;
-    color: black;
-    cursor: pointer;
-    padding: 0 15px;
-    background-color: transparent;
+    display:flex;
+    align-items:center;
+    margin-left:auto;
+    width:200px;
 }
 
+.searchBox form
+{
+    padding:0 10px;
+    width:100%;
+}
+
+.search-field
+{
+    position:relative;
+    display:flex;
+    justify-content:flex-end;
+    width:100%;
+}
+
+.searchBox input[type="search"]
+{
+    width:28px;
+    height:28px;
+    border:2px solid white;
+    border-radius:14px;
+    padding:0;
+    background-color:transparent;
+    color:white;
+    font-size:16px;
+    outline:none;
+    cursor:pointer;
+    transition: width 0.4s ease-in-out,
+                padding 0.4s ease-in-out,
+                background-color 0.4s ease-in-out,
+                border-color 0.4s ease-in-out;
+}
+
+.searchBox input[type="search"]::placeholder
+{
+    color:transparent;
+    transition:color 0.4s ease;
+}
+
+.searchBox input[type="search"]:focus
+{
+    width:100%;
+    padding:0 30px 0 34px;
+    background-color:white;
+    color:black;
+    cursor:text;
+}
+
+.searchBox input[type="search"]:focus::placeholder
+{
+    color:gray;
+}
+
+/* hide the browser's built-in clear button */
+.searchBox input[type="search"]::-webkit-search-cancel-button
+{
+    -webkit-appearance:none;
+    appearance:none;
+    display:none
+}
+
+.search-icon
+{
+    position:absolute;
+    top:50%;
+    right:6px;
+    width:16px;
+    height:16px;
+    transform:translateY(-50%);
+    fill:none;
+    stroke:currentColor;
+    stroke-width:2.5;
+    stroke-linecap:round;
+    color:white;
+    pointer-events:none;
+    transition: right 0.4s ease-in-out,
+                color 0.4s ease-in-out;
+}
+
+.search-field:focus-within .search-icon
+{
+    right:calc(100% - 26px);
+    color:black;
+}
+
+.search-clear
+{
+    position:absolute;
+    top:50%;
+    right:8px;
+    width:18px;
+    height:18px;
+    padding:0;
+    border:none;
+    background:none;
+    cursor:pointer;
+    color:gray;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(-50%) rotate(-90deg);
+    transition: opacity 0.3s ease,
+                transform 0.3s ease,
+                color 0.2s ease,
+                visibility 0.3s;
+}
+
+.search-clear svg
+{
+    width:100%;
+    height:100%;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:2.5;
+    stroke-linecap:round;
+}
+
+.search-field:focus-within input:not(:placeholder-shown) ~ .search-clear
+{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(-50%) rotate(0deg);
+}
+
+@media (hover: hover)
+{
+    .search-clear:hover
+    {
+        color:black;
+        transform:translateY(-50%) rotate(90deg);
+    }
+}
+
+/*=====MOBILE UI=====*/
 @media (max-width: 700px)
 {
-    .dropdown
-    {
-        display: none;
-    }
-
-    header nav
-    {
-        overflow: visible;
-        justify-content: flex-start;
-        align-items: stretch;
-
-        border-radius: 0;
-    }
-
+    .nav-wrapper {border-radius:0;}
+    header nav {overflow: visible;}
     .toggleNav
     {
         display: block;
         padding:0;
     }
+    .dropdown {display: none;}
 
     header nav ul
     {
@@ -198,20 +328,17 @@ header nav .dropdown a:hover
 
         top: 100%;
         left: 0;
-        /* width: 100%; */
         flex-direction: column;
         align-items: flex-start;
         padding: 10px 10px;
         background-color: cyan;
         z-index: 100;
     }
-
+    header nav ul.open {display: flex;}
     header nav a {background-color: black;}
 
-    header nav ul.open
-    {
-        display: flex;
-    }
+    .searchBox {width:150px;}
+    .searchBox form {padding:0;}
 }
 
 /*=============*
@@ -334,7 +461,7 @@ section.games
     width: 30%;
 }
 
-/*FOR PHONE UI*/
+/*===== MOBILE UI ======*/
 @media (max-width: 700px)
 {
     .slide
@@ -429,8 +556,6 @@ footer
     font-style: normal;
 }
 
-
-
 .formEmail h3
 {
     font-family: "customFont1", sans-serif;
@@ -471,11 +596,10 @@ footer
     min-width: 0;
     height: 100%;
     padding: 16px;
-    
-    box-sizing: border-box;
+
     border: none;
     background: transparent;
-    
+
     color: white;
     font-size: 14px;
     outline: none;
@@ -544,7 +668,7 @@ footer
     cursor: pointer;
 }
 
-/* FOR MOBILE */
+/*===== MOBILE UI =====*/
 @media (max-width: 700px)
 {
     footer
