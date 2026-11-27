@@ -10,7 +10,7 @@
     --bg-header: transparent;
     --bg-section: navy;
     --bg-page: black;
-    --bg-footer: green;
+    --bg-footer: #242424;
 }
 
 /*=============*
@@ -529,11 +529,6 @@ footer
     height: 50%;
 }
 
-.legal
-{
-    background-color: cyan;
-    width: 33%;
-}
 
 .formEmail
 {
@@ -668,6 +663,123 @@ footer
     cursor: pointer;
 }
 
+/*=====LEGAL=====*/
+.legal-wrapper
+{
+    height:100%;
+    width:33%;
+}
+.legal
+{
+    width:100%;
+    background-color:transparent;
+    text-align:center;
+    padding:5px;
+}
+.legal strong {color:white;}
+.legal ul
+{
+    display:flex;
+    justify-content:center;
+    list-style:none;
+    gap:10px;
+    padding:0;
+    margin:5px 0 0 0;
+}
+.legal li a
+{
+    font-size:14px;
+    color:white;
+    text-decoration:underline solid 2px white;
+    transition: text-decoration-color 0.4s ease-in-out;
+}
+.legal li a:hover
+{
+    text-decoration-color:limegreen;
+}
+
+.animated-sprite-wrapper
+{
+    display:flex;
+    height:50%;
+}
+
+.sprite
+{
+    --nudge-x:-25px;
+    --nudge-y:10px;
+    
+    width:90px;
+    height:90px;
+    
+    background-image:url("assets/male_hero-walk.png");
+    background-repeat:no-repeat;
+    background-position:var(--nudge-x) var(--nudge-y);
+    
+    image-rendering:pixelated;
+    animation:sprite-walk 0.8s steps(10) infinite;
+}
+@keyframes sprite-walk
+{
+    from { background-position: var(--nudge-x) var(--nudge-y); }
+    to   { background-position: calc(var(--nudge-x) - 1280px) var(--nudge-y);}
+}
+
+.sprite:hover
+{
+    background-image:url("assets/male_hero-combat.png");
+    animation:sprite-combat 0.8s steps(7) infinite;
+}
+@keyframes sprite-combat
+{
+    from { background-position: var(--nudge-x) var(--nudge-y); }
+    to   { background-position: calc(var(--nudge-x) - 896px) var(--nudge-y);}
+}
+
+.sprite1Box
+{
+    width: 90px;
+    height: 90px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.sprite1
+{
+    width:90px;
+    height:90px;
+    background-image:url("assets/skel_dead.png");
+    background-repeat:no-repeat;
+    background-position:0 0;
+    background-size:90px 90px;
+    image-rendering:pixelated;
+    zoom:1;
+}
+.sprite1.reviving,
+.sprite1.dying
+{
+    background-image: url("assets/skel_revive.png");
+    background-size: 1620px 90px;
+}
+.sprite1.reviving
+{
+    animation: skel-revive 1.2s steps(17) forwards;
+}
+.sprite1.dying
+{
+    animation: skel-die 1.2s steps(17) forwards;
+}
+@keyframes skel-revive
+{
+    from { background-position: 0 0; }
+    to   { background-position: -1530px 0; }
+}
+@keyframes skel-die
+{
+    from { background-position: -1530px 0; }
+    to   { background-position: 0 0; }
+}
+
 /*===== MOBILE UI =====*/
 @media (max-width: 700px)
 {
@@ -677,21 +789,13 @@ footer
         height: auto;
     }
 
-    .corp,
-    .formEmail,
-    .legal
-    {
-        width: 100%;
-    }
+    .corp { height: auto; }
+    .corp-logo, .corp-social { height: 60px; }
 
-    .corp-logo,
-    .corp-social
+    .formEmail, .corp,
+    .legal-wrapper
     {
-        height: 60px;
-    }
-
-    .legal
-    {
-        min-height: 50px;
+        width:100%;
+        min-height:150px;
     }
 }

@@ -116,3 +116,16 @@ searchInput.addEventListener("blur", () =>
 {
     searchInput.value = "";
 });
+const skeleton = document.querySelector(".sprite1");
+
+skeleton.addEventListener("pointerenter", () =>
+{
+    skeleton.classList.remove("dying");
+    skeleton.classList.add("reviving");
+});
+
+skeleton.addEventListener("pointerleave", () =>
+{
+    skeleton.classList.remove("reviving");
+    skeleton.classList.add("dying");
+});
