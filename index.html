@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <meta charset="utf-8">
         <meta name="keywords"       content="Games, Blogs, Mods, Sir Waddles">
@@ -10,6 +10,7 @@
         <title>nerdCorp</title>
         <link rel="icon" type="image/png" href="assets/sunglasses.png">
         <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="assets/fontawesome-free-7.3.1-web/css/all.css">
         <script src="script.js" defer></script>
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,7 +43,7 @@
                 <div class="searchBox">
                     <form role="search">
                         <div class="search-field">
-                            <input type="search" id="anim-search" placeholder="">
+                            <input type="search" id="anim-search" placeholder="" aria-label="Search">
                             <svg class="search-icon" viewBox="0 0 24 24">
                                 <circle cx="10" cy="10" r="6"/>
                                 <line x1="15" y1="15" x2="21" y2="21"/>
@@ -64,7 +65,7 @@
                 <div class="slide">
                     <div class="game-icon">
                         <img src="assets/starcraft-logo.png" alt="starcraft-logo">
-                        <video loop playsinline preload="auto">
+                        <video loop playsinline preload="metadata">
                             <source src="assets/starcraft-cinematic.mp4" type="video/mp4">
                         </video>
                     </div>
@@ -74,7 +75,7 @@
                 <div class="slide">
                     <div class="game-icon">
                         <img src="assets/l4d2-outbreak.jpeg" alt="l4d2-logo">
-                        <video loop playsinline preload="auto">
+                        <video loop playsinline preload="metadata">
                             <source src="assets/l4d2-intro.mp4" type="video/mp4">
                         </video>
                     </div>
@@ -84,13 +85,12 @@
                 <div class="slide">
                     <div class="game-icon">
                         <img src="assets/gta6-logo.avif" alt="gta6-logo">
-                        <video loop playsinline preload="auto">
+                        <video loop playsinline preload="metadata">
                             <source src="assets/gta6-trailer.mkv" type="video/x-matroska">
                         </video>
                     </div>
                     <div class="game-info"></div>
                 </div>
-
             </div>
             <div class="dots"></div>
             <button class="slideBtn prev" aria-label="Previous">‹</button>
@@ -109,11 +109,27 @@
         <footer>
             <div class="corp">
                 <div class="corp-logo">LOGO</div>
-                <div class="corp-social">SOCIAL LINKS</div>
+                <div class="socials">
+                    <a href="discord" class="social-link" aria-label="Discord">
+                        <i class="fa-brands fa-discord"></i>
+                    </a>
+                    <a href="youtube" class="social-link" aria-label="Youtube">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+                    <a href="facebook" class="social-link" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook"></i>
+                    </a>
+                    <a href="x-twitter" class="social-link" aria-label="X">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+                    <a href="reddit" class="social-link" aria-label="Reddit">
+                        <i class="fa-brands fa-reddit-alien"></i>
+                    </a>
+                </div>
             </div>
 
             <div class="formEmail">
-                <h3>RECIEVE OUR WEEKLY NEWSLETTER!</h3>
+                <h3>RECEIVE OUR WEEKLY NEWSLETTER!</h3>
                 <form>
                     <div class="inputBox">
                         <input
@@ -123,23 +139,21 @@
                             placeholder=" "
                             required
                         >
-
                         <label for="email">
                             <span class="inputBox-default">E-mail</span>
                             <span class="inputBox-focused">E-mail</span>
                         </label>
-
                         <button type="button">SUBSCRIBE</button>
                     </div>
                 </form>
             </div>
             <div class="legal-wrapper">
                 <div class="legal">
-                    <strong>
+                    <p class=legal-text>
                         © 2026 N.E.R.D Corporation. All rights reserved.
                         All trademarks are property of their respective owners in the
                         Philippines and other countries.
-                    </strong>
+                    </p>
                     <ul>
                         <li><a href="/terms"    >Terms of Use    </a></li>
                         <li><a href="/privacy"  >Privacy Policy  </a></li>
@@ -148,12 +162,8 @@
                     </ul>
                 </div>
                 <div class="animated-sprite-wrapper">
-                    <div class="sprite"></div>
-                    <div class="sprite1Box">
-                        <div class="sprite1"></div>
-                    </div>
+                    <div class="skel"></div>
                 </div>
-
             </div>
         </footer>
     </body>

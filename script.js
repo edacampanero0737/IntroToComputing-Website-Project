@@ -1,22 +1,45 @@
-// ===== VIDEO (works for every slide) =====
+// HEADER
+// === NAV TOGGLE ===
+const toggle = document.querySelector(".toggleNav");
+const menu = document.querySelector("header nav ul");
+toggle.addEventListener("click", () =>
+{
+    menu.classList.toggle("open");
+});
+
+// === ANIMATED SEARCH BUTTON ===
+const searchInput = document.querySelector("#anim-search");
+const clearBtn = document.querySelector(".search-clear");
+
+clearBtn.addEventListener("mousedown", (event) =>
+{
+    event.preventDefault();
+});
+clearBtn.addEventListener("click", () =>
+{
+    searchInput.value = "";
+    searchInput.focus();
+});
+searchInput.addEventListener("blur", () =>
+{
+    searchInput.value = "";
+});
+
+// SECTION
+// === VIDEO HOVER LOGO+VIDEO TRANSITION AND PLAY ===
 document.querySelectorAll(".game-icon").forEach((gameIcon) =>
 {
     const video = gameIcon.querySelector("video");
-
-    // mouse: hover plays, leaving pauses
     gameIcon.addEventListener("pointerenter", (event) =>
     {
         if (event.pointerType === "mouse") video.play();
     });
-
     gameIcon.addEventListener("pointerleave", (event) =>
     {
         if (event.pointerType !== "mouse") return;
         video.pause();
         gameIcon.classList.remove("playing");
     });
-
-    // touch / pen: tap toggles
     gameIcon.addEventListener("pointerup", (event) =>
     {
         if (event.pointerType === "mouse") return;
@@ -33,8 +56,6 @@ document.querySelectorAll(".game-icon").forEach((gameIcon) =>
         }
     });
 });
-
-// touch / pen: tapping outside a video stops it
 document.addEventListener("pointerdown", (event) =>
 {
     if (event.pointerType === "mouse") return;
@@ -47,23 +68,20 @@ document.addEventListener("pointerdown", (event) =>
     });
 });
 
-// ===== SLIDESHOW =====
+// === SLIDESHOW ===
 const slides = document.querySelector(".slides");
-
 document.querySelector(".next").addEventListener("click", () =>
 {
     slides.scrollBy({ left: slides.clientWidth });
 });
-
 document.querySelector(".prev").addEventListener("click", () =>
 {
     slides.scrollBy({ left: -slides.clientWidth });
 });
 
-// dots
+// === SLIDE DOTS ===
 const dotsBox = document.querySelector(".dots");
 const slideCount = document.querySelectorAll(".slide").length;
-
 for (let i = 0; i < slideCount; i++)
 {
     const dot = document.createElement("button");
@@ -74,7 +92,6 @@ for (let i = 0; i < slideCount; i++)
     });
     dotsBox.appendChild(dot);
 }
-
 function updateDots()
 {
     const current = Math.round(slides.scrollLeft / slides.clientWidth);
@@ -84,48 +101,62 @@ function updateDots()
         dot.classList.toggle("active", i === current);
     });
 }
-
 slides.addEventListener("scroll", updateDots);
 updateDots();
 
-// ===== NAV TOGGLE =====
-const toggle = document.querySelector(".toggleNav");
-const menu = document.querySelector("header nav ul");
-
-toggle.addEventListener("click", () =>
-{
-    menu.classList.toggle("open");
-});
-
-const searchInput = document.querySelector("#anim-search");
-const clearBtn = document.querySelector(".search-clear");
-
-// keep focus on the input so the box doesn't collapse when you press ×
-clearBtn.addEventListener("mousedown", (event) =>
-{
-    event.preventDefault();
-});
-
-clearBtn.addEventListener("click", () =>
-{
-    searchInput.value = "";
-    searchInput.focus();
-});
-
-searchInput.addEventListener("blur", () =>
-{
-    searchInput.value = "";
-});
-const skeleton = document.querySelector(".sprite1");
-
+// FOOTER
+// === SKELETON ANIMATION ===
+const skeleton = document.querySelector(".skel");
+let hovering = false;
 skeleton.addEventListener("pointerenter", () =>
 {
+    hovering = true;
+    if (skeleton.classList.contains("reviving")) return;
+    if (skeleton.classList.contains("dying")) return;
     skeleton.classList.remove("dying");
     skeleton.classList.add("reviving");
 });
-
 skeleton.addEventListener("pointerleave", () =>
 {
-    skeleton.classList.remove("reviving");
+    hovering = false;
+    if (skeleton.classList.contains("reviving") &&
+        !skeleton.classList.contains("revived")) return;
+    startDying();
+});
+skeleton.addEventListener("animationend", (event) =>
+{
+    if (event.animationName === "skel-revive")
+    {
+        skeleton.classList.add("revived");
+        if (!hovering) startDying();
+    }
+    if (event.animationName === "skel-die")
+    {
+        skeleton.classList.remove("dying", "reviving", "revived");
+        if (hovering)
+        {
+            skeleton.classList.add("reviving");
+        }
+    }
+});
+function startDying()
+{
+    skeleton.classList.remove("reviving", "revived");
     skeleton.classList.add("dying");
+}
+
+// === SOCIAL MEDIA BUTTON ===
+document.querySelectorAll(".socials a").forEach((link) =>
+{
+    const icon = link.querySelector("i");
+
+    link.addEventListener("pointerenter", () =>
+    {
+        link.classList.add("bouncing");
+    });
+
+    icon.addEventListener("animationend", () =>
+    {
+        link.classList.remove("bouncing");
+    });
 });

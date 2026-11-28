@@ -10,7 +10,7 @@
     --bg-header: transparent;
     --bg-section: navy;
     --bg-page: black;
-    --bg-footer: #242424;
+    --bg-footer: black;
 }
 
 /*=============*
@@ -358,6 +358,7 @@ section.games
     position: relative;
     background-color: var(--bg-section);
     padding: 10px;
+    margin:20px 0;
 }
 
 .slides
@@ -514,19 +515,42 @@ footer
 {
     display: flex;
     flex-direction: column;
-    background-color: cyan;
     width: 33%;
-    gap: 10px;
 }
 .corp-logo
 {
     background-color: orange;
-    height: 50%;
+    flex:1;
 }
-.corp-social
+
+.socials
 {
-    background-color: orange;
-    height: 50%;
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background-color:black;
+    gap:10px;
+}
+
+.socials a
+{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:0 5px;
+    color:white;
+    font-size:2rem;
+    text-decoration:none;
+    transition: color 0.4s ease-in-out;
+}
+.socials a:hover
+{
+    color: limegreen;
+}
+.socials a.bouncing i
+{
+    animation: fa-bounce 1s ease 1;
 }
 
 
@@ -666,17 +690,18 @@ footer
 /*=====LEGAL=====*/
 .legal-wrapper
 {
-    height:100%;
     width:33%;
 }
 .legal
 {
-    width:100%;
-    background-color:transparent;
     text-align:center;
-    padding:5px;
 }
-.legal strong {color:white;}
+.legal-text
+{
+    padding:0;
+    margin:0;
+    color:white;
+}
 .legal ul
 {
     display:flex;
@@ -701,71 +726,34 @@ footer
 .animated-sprite-wrapper
 {
     display:flex;
+    justify-content:center;
+    align-items:center;
     height:50%;
+
+    margin:10px 0 0 0;
 }
 
-.sprite
-{
-    --nudge-x:-25px;
-    --nudge-y:10px;
-    
-    width:90px;
-    height:90px;
-    
-    background-image:url("assets/male_hero-walk.png");
-    background-repeat:no-repeat;
-    background-position:var(--nudge-x) var(--nudge-y);
-    
-    image-rendering:pixelated;
-    animation:sprite-walk 0.8s steps(10) infinite;
-}
-@keyframes sprite-walk
-{
-    from { background-position: var(--nudge-x) var(--nudge-y); }
-    to   { background-position: calc(var(--nudge-x) - 1280px) var(--nudge-y);}
-}
-
-.sprite:hover
-{
-    background-image:url("assets/male_hero-combat.png");
-    animation:sprite-combat 0.8s steps(7) infinite;
-}
-@keyframes sprite-combat
-{
-    from { background-position: var(--nudge-x) var(--nudge-y); }
-    to   { background-position: calc(var(--nudge-x) - 896px) var(--nudge-y);}
-}
-
-.sprite1Box
-{
-    width: 90px;
-    height: 90px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-.sprite1
+.skel
 {
     width:90px;
     height:90px;
-    background-image:url("assets/skel_dead.png");
+    background-image:url("assets/sprites/skel_dead.png");
     background-repeat:no-repeat;
     background-position:0 0;
     background-size:90px 90px;
     image-rendering:pixelated;
-    zoom:1;
 }
-.sprite1.reviving,
-.sprite1.dying
+.skel.reviving,
+.skel.dying
 {
-    background-image: url("assets/skel_revive.png");
+    background-image: url("assets/sprites/skel_revive.png");
     background-size: 1620px 90px;
 }
-.sprite1.reviving
+.skel.reviving
 {
     animation: skel-revive 1.2s steps(17) forwards;
 }
-.sprite1.dying
+.skel.dying
 {
     animation: skel-die 1.2s steps(17) forwards;
 }
