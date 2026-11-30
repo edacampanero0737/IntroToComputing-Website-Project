@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-US">
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <link rel="stylesheet" href="login.css"/>
+        <script src="login.js" defer></script>
+    </head>
+
+    <body>
+        <form class="user-login">
+            <h1>Login</h1>
+            <div class="input-username">
+                <div class="input-wrapper">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder=""
+                        autocomplete="username"
+                    >
+                    <button type="button" class="username-clear" aria-label="Clear Username">
+                        <svg viewBox="0 0 24 24">
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                        </svg>
+                    </button>
+                    <p>12 characters long</p>
+                </div>
+            </div>
+
+            <div class="input-password">
+                <div class="input-wrapper">
+                    <label for="password">Password</label>
+                    <input
+                        type="text"
+                        id="password"
+                        name="password"
+                        placeholder=""
+                        autocomplete="password"
+                    >
+                    <button type="button" class="password-clear" aria-label="Clear Password">
+                        <svg viewBox="0 0 24 24">
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                        </svg>
+                    </button>
+                    <p>8 alphanumeric characters</p>
+                </div>
+            </div>
+            <div class="user-buttons">
+                <button type="button" class="back"  aria-label="Back">Back</button>
+                <button type="button" class="login" aria-label="Login">Login</button>
+            </div>
+        </form>
+    </body>
+
+    <footer>
+    </footer>
+</html>
