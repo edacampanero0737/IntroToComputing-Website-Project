@@ -28,28 +28,100 @@
             </div>
 
             <div class="nav-wrapper">
-                <nav>
-                    <button class="toggleNav">☰Menu</button>
-                    <ul>
-                        <li class="has-dropdown">
-                            <a href="#About">About</a>
+                <nav class="nav-container">
+                    <ul class="nav-list-container">
+                        <li class="nav-item has-dropdown">
+                            <a href="#About" class="nav-link">About</a>
                             <div class="dropdown">
-                                <a href="#">
-                                    <strong>Features</strong>
-                                    <span>Learn about the features we offer</span>
+                                <a href="#" class="dropdown-link">
+                                    <strong class="dropdown-title">Features</strong>
+                                    <span class="dropdown-desc">Learn about the features we offer</span>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <strong class="dropdown-title">Features</strong>
+                                    <span class="dropdown-desc">Learn about the features we offer</span>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <strong class="dropdown-title">Features</strong>
+                                    <span class="dropdown-desc">Learn about the features we offer</span>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <strong class="dropdown-title">Features</strong>
+                                    <span class="dropdown-desc">Learn about the features we offer</span>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <strong class="dropdown-title">Features</strong>
+                                    <span class="dropdown-desc">Learn about the features we offer</span>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <strong class="dropdown-title">Features</strong>
+                                    <span class="dropdown-desc">Learn about the features we offer</span>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <strong class="dropdown-title">Features</strong>
+                                    <span class="dropdown-desc">Learn about the features we offer</span>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <strong class="dropdown-title">Features</strong>
+                                    <span class="dropdown-desc">Learn about the features we offer</span>
                                 </a>
                             </div>
                         </li>
-                        <li><a href="#Placeholder">Placeholder</a></li>
-                        <li><a href="#Placeholder">Placeholder</a></li>
-                        <li><a href="#Placeholder">Placeholder</a></li>
-                        <li><a href="#Placeholder">Placeholder</a></li>
+                        <li class="nav-item has-dropdown">
+                            <a href="#Community" class="nav-link">Community</a>
+                            <div class="dropdown">
+                                <a href="#" class="dropdown-link">
+                                    <strong class="dropdown-title">General Discussion</strong>
+                                    <span class="dropdown-desc">General discussion and intelligent conversation</span>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <strong class="dropdown-title">Engine Discussion</strong>
+                                    <span class="dropdown-desc">Discussions related to game engines</span>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <strong class="dropdown-title">Game Discussion</strong>
+                                    <span class="dropdown-desc">Game related discourse</span>
+                                </a>
+                                <a href="#" class="dropdown-link">
+                                    <strong class="dropdown-title">Modding Forum</strong>
+                                    <span class="dropdown-desc">All things related to modding and tools</span>
+                                </a>
+                            </div>
+                        </li>
+                        <li class="nav-item has-dropdown">
+                            <a href="#Support" class="nav-link">Support</a>
+                            <div class="dropdown">
+                                <a href="#" class="dropdown-link">
+                                    <strong class="dropdown-title"></strong>
+                                    <span class="dropdown-desc"></span>
+                                </a>
+                            </div>
+                        </li>
+                        <li class="nav-item has-dropdown">
+                            <a href="#Placeholder" class="nav-link">Placeholder</a>
+                            <div class="dropdown">
+                                <a href="#" class="dropdown-link">
+                                    <strong class="dropdown-title"></strong>
+                                    <span class="dropdown-desc"></span>
+                                </a>
+                            </div>
+                        </li>
+                        <li class="nav-item has-dropdown">
+                            <a href="#Placeholder" class="nav-link">Placeholder</a>
+                            <div class="dropdown">
+                                <a href="#" class="dropdown-link">
+                                    <strong class="dropdown-title"></strong>
+                                    <span class="dropdown-desc"></span>
+                                </a>
+                            </div>
+                        </li>
                     </ul>
+                    <button class="mobile-nav">☰Menu</button>
                 </nav>
 
-                <div class="searchBox">
+                <div class="search-wrapper">
                     <form role="search">
-                        <div class="search-field">
+                        <div class="search-container">
                             <input type="search" id="anim-search" placeholder="" aria-label="Search">
                             <svg class="search-icon" viewBox="0 0 24 24">
                                 <circle cx="10" cy="10" r="6"/>
@@ -67,60 +139,103 @@
             </div>
         </header>
 
-        <section class="games">
-            <div class="slides">
-                <div class="slide">
+        <section class="upcoming-games">
+            <h1>UPCOMING RELEASES</h1>
+            <br>
+            <div class="slides-wrapper">
+                <article class="slide-container">
                     <div class="game-icon">
                         <img src="assets/starcraft-logo.png" alt="starcraft-logo">
                         <video loop playsinline preload="metadata">
                             <source src="assets/starcraft-cinematic.mp4" type="video/mp4">
                         </video>
                     </div>
-                    <div class="game-info"></div>
-                </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Starcraft: Dominion</h3>
+                        <p class="game-description">Enter the war-torn universe of StarCraft in an entirely new way. Experience an open-world sci-fi shooter set in the legendary Koprulu Sector, where humanity faces terrifying threats and interstellar conflict. Explore dangerous worlds, uncover a gripping story, and fight for survival in the next evolution of the StarCraft universe.
+                        </p>
+                        <ul class="game-tags">
+                            <li class="tag">Open World</li>
+                            <li class="tag">Sci-fi</li>
+                            <li class="tag">RPG</li>
+                            <li class="tag">Action</li>
+                            <li class="tag">Exploration</li>
+                            <li class="tag">Adventure</li>
+                            <li class="tag">Story Rich</li>
+                            <li class="tag">Single Player</li>
+                        </ul>
+                        <p class="game-status">Spring / Q2 2030</p>
+                    </div>
+                </article>
 
-                <div class="slide">
+                <article class="slide-container">
                     <div class="game-icon">
                         <img src="assets/l4d2-outbreak.jpeg" alt="l4d2-logo">
                         <video loop playsinline preload="metadata">
-                            <source src="assets/l4d2-intro.mp4" type="video/mp4">
+                            <!-- <source src="assets/l4d2-intro.mp4" type="video/mp4"> -->
+                            <source src="assets/l4d2-intro-low.mp4" type="video/mp4">
                         </video>
                     </div>
-                    <div class="game-info"></div>
-                </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Left for Dead 2: Outbreak</h3>
+                        <p class="game-description">Experience Left 4 Dead 2 like never before with Outbreak, a free 64-bit engine overhaul built to push the limits of the classic co-op zombie shooter. Featuring expanded engine capabilities, improved stability, DirectX 11 support, and extensive modding possibilities, Outbreak brings new life to the original experience while preserving its familiar gameplay and compatibility with existing content.</p>
+                        <ul class="game-tags">
+                            <li class="tag">Zombies</li>
+                            <li class="tag">Co-op</li>
+                            <li class="tag">FPS</li>
+                            <li class="tag">Action</li>
+                            <li class="tag">Survival</li>
+                            <li class="tag">Moddable</li>
+                            <li class="tag">Gore</li>
+                            <li class="tag">Horror</li>
+                        </ul>
+                        <p class="game-status">Winter / Q1 2027</p>
+                    </div>
+                </article>
 
-                <div class="slide">
+                <article class="slide-container">
                     <div class="game-icon">
                         <img src="assets/gta6-logo.avif" alt="gta6-logo">
                         <video loop playsinline preload="metadata">
-                            <source src="assets/gta6-trailer.mkv" type="video/x-matroska">
+                            <!-- <source src="assets/gta6-trailer.mkv" type="video/x-matroska"> -->
+                            <source src="assets/gta6-trailer-low.mp4" type="video/mp4">
                         </video>
                     </div>
-                    <div class="game-info"></div>
-                </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Grand Theft Auto VI</h3>
+                        <p class="game-description">Welcome to Leonida, home to the neon-soaked streets of Vice City. Follow Jason and Lucia as they navigate a dangerous criminal underworld, caught in a conspiracy that stretches across the state. Explore a massive open world, experience an action-packed criminal adventure, and discover how far trust and ambition can take you.
+                        </p>
+                        <ul class="game-tags">
+                            <li class="tag">Open World</li>
+                            <li class="tag">Crime</li>
+                            <li class="tag">Action</li>
+                            <li class="tag">Adventure</li>
+                            <li class="tag">Third-person</li>
+                            <li class="tag">Story Rich</li>
+                            <li class="tag">Sandbox</li>
+                        </ul>
+                        <p class="game-status">Summer / Q3 2027</p>
+                    </div>
+                </article>
             </div>
-            <div class="dots"></div>
-            <button class="slideBtn prev" aria-label="Previous">‹</button>
-            <button class="slideBtn next" aria-label="Next">›</button>
+            <div class="dots-wrapper"></div>
+            
+            <button class="slide-button prev" aria-label="Previous">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            
+            <button class="slide-button next" aria-label="Next">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
         </section>
 
         <main>
-            <article>
-                <h1 style="color:red; font-family: Helvetica">This is an article</h1>
-                <p style="color:orange; font-family: Brush Script MT"> Vivamus consequat justo turpis, feugiat mattis augue consequat quis. Nam pretium enim ut diam ultricies ornare. Praesent dignissim, velit ut commodo lacinia, augue mauris ultrices elit, eget facilisis massa quam pretium velit. Donec est sem, facilisis malesuada diam vitae, euismod maximus tortor. Suspendisse blandit, sem non lobortis mattis, velit mauris varius lorem, non malesuada leo quam ut dolor. Integer ac dui nulla. Pellentesque sit amet lacus tempor, dictum odio id, sagittis urna. Maecenas scelerisque, lorem ac semper scelerisque, dui ante venenatis felis, ac semper sem diam at leo. Curabitur molestie metus ac orci ultrices sodales. Duis nisi quam, lobortis eu lectus ut, rhoncus venenatis sem. Curabitur viverra, eros non venenatis ultrices, est purus efficitur orci, quis porttitor ante libero semper lacus. Nunc posuere odio et sapien lobortis, at volutpat est lobortis. Curabitur faucibus nibh erat, non consectetur purus egestas in. Ut viverra laoreet elit, non aliquam nibh porta a. Integer vitae efficitur turpis, a lobortis diam.
-                </p>
-                <p style="color:yellow; font-family: Lucida Handwriting">Ut erat elit, auctor eget tempor id, ullamcorper in arcu. Donec suscipit risus quis lorem pretium porttitor. Etiam nec justo mi. Maecenas mattis vestibulum ipsum, ac vulputate odio ullamcorper at. Suspendisse eu magna quis velit ornare sodales. In ultrices lorem justo, eget congue lacus aliquam eu. Praesent blandit, tortor sed dapibus interdum, tortor nisi gravida risus, non dictum sapien arcu id magna. Quisque rhoncus sapien eget urna porta venenatis. Maecenas eu enim sit amet orci placerat dictum ac in sem.
-                </p>
-                <p style="color:yellowgreen; font-family: Papyrus">Praesent enim orci, ultricies non eros at, rhoncus iaculis mauris. Vivamus eget volutpat erat. Pellentesque dictum lectus in justo ullamcorper, sed interdum odio scelerisque. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec gravida rhoncus auctor. Vestibulum hendrerit elementum rutrum. Maecenas pretium faucibus erat ut dignissim. Aliquam ligula diam, ornare faucibus nulla sed, consequat interdum erat. Proin a massa sed arcu aliquet feugiat at quis tortor. Aenean id nisl dictum, egestas sapien eu, finibus nibh. Etiam interdum dolor ac enim mattis ornare. Cras vitae quam quis ipsum hendrerit laoreet. Proin eget tempus mauris.
-                </p>
-            </article>
         </main>
 
         <footer>
             <div class="corp">
                 <div class="corp-logo">LOGO</div>
-
-                <div class="socials">
+                <div class="social-wrapper">
                     <a href="discord" aria-label="Discord">
                         <i class="fa-brands fa-discord"></i>
                     </a>
@@ -139,10 +254,10 @@
                 </div>
             </div>
 
-            <div class="formEmail">
+            <div class="email-wrapper">
                 <h3>RECEIVE OUR WEEKLY NEWSLETTER!</h3>
                 <form>
-                    <div class="inputBox">
+                    <div class="input-container">
                         <input
                             type="email"
                             id="email"
@@ -151,8 +266,8 @@
                             required
                         >
                         <label for="email">
-                            <span class="inputBox-default">E-mail</span>
-                            <span class="inputBox-focused">E-mail</span>
+                            <span class="input-container-default">E-mail</span>
+                            <span class="input-container-focused">E-mail</span>
                         </label>
                         <button type="button">SUBSCRIBE</button>
                     </div>

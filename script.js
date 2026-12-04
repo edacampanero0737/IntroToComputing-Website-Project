@@ -1,7 +1,7 @@
 // HEADER
 // === NAV TOGGLE ===
-const toggle = document.querySelector(".toggleNav");
-const menu = document.querySelector("header nav ul");
+const toggle = document.querySelector(".mobile-nav");
+const menu = document.querySelector(".nav-list-container");
 toggle.addEventListener("click", () =>
 {
     menu.classList.toggle("open");
@@ -69,39 +69,39 @@ document.addEventListener("pointerdown", (event) =>
 });
 
 // === SLIDESHOW ===
-const slides = document.querySelector(".slides");
+const slidesWrapper = document.querySelector(".slides-wrapper");
 document.querySelector(".next").addEventListener("click", () =>
 {
-    slides.scrollBy({ left: slides.clientWidth });
+    slidesWrapper.scrollBy({ left: slidesWrapper.clientWidth });
 });
 document.querySelector(".prev").addEventListener("click", () =>
 {
-    slides.scrollBy({ left: -slides.clientWidth });
+    slidesWrapper.scrollBy({ left: -slidesWrapper.clientWidth });
 });
 
 // === SLIDE DOTS ===
-const dotsBox = document.querySelector(".dots");
-const slideCount = document.querySelectorAll(".slide").length;
+const dotsBox = document.querySelector(".dots-wrapper");
+const slideCount = document.querySelectorAll(".slide-container").length;
 for (let i = 0; i < slideCount; i++)
 {
     const dot = document.createElement("button");
     dot.className = "dot";
     dot.addEventListener("click", () =>
     {
-        slides.scrollTo({ left: i * slides.clientWidth });
+        slidesWrapper.scrollTo({ left: i * slidesWrapper.clientWidth });
     });
     dotsBox.appendChild(dot);
 }
 function updateDots()
 {
-    const current = Math.round(slides.scrollLeft / slides.clientWidth);
+    const current = Math.round(slidesWrapper.scrollLeft / slidesWrapper.clientWidth);
 
     [...dotsBox.children].forEach((dot, i) =>
     {
         dot.classList.toggle("active", i === current);
     });
 }
-slides.addEventListener("scroll", updateDots);
+slidesWrapper.addEventListener("scroll", updateDots);
 updateDots();
 
 // FOOTER
@@ -146,7 +146,7 @@ function startDying()
 }
 
 // === SOCIAL MEDIA BUTTON ===
-document.querySelectorAll(".socials a").forEach((link) =>
+document.querySelectorAll(".social-wrapper a").forEach((link) =>
 {
     const icon = link.querySelector("i");
 
