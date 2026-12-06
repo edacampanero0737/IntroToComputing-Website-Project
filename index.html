@@ -1,25 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
+        <title>NERDCorp</title>
+        <link rel="icon" type="image/png" href="assets/sunglasses.png">
+ 
         <meta charset="utf-8">
-        <meta name="keywords"       content="Games, Blogs, Mods, Sir Waddles">
-        <meta name="description"    content="Game Blogs">
         <meta name="author"         content="Sir Waddles">
+        <meta name="description"    content="A hub for all things nerdy.">
         <meta name="viewport"       content="width=device-width, initial-scale=1.0">
 
-        <title>nerdCorp</title>
-        <link rel="icon" type="image/png" href="assets/sunglasses.png">
         <link rel="stylesheet" href="styles.css">
         <link rel="stylesheet" href="assets/fontawesome-free-7.3.1-web/css/all.css">
         <script src="script.js" defer></script>
-
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@100..900&display=swap" rel="stylesheet">
     </head>
     <body>
         <header>
-            <div class="logo">nerdCorp</div>
+            <div class="logo">NERDCorp</div>
 
             <div class="user-wrapper">
                 <a href="/login/index.html" class="user-login">
@@ -142,100 +138,196 @@
         <section class="upcoming-games">
             <h1>UPCOMING RELEASES</h1>
             <br>
-            <div class="slides-wrapper">
-                <article class="slide-container">
-                    <div class="game-icon">
-                        <img src="assets/starcraft-logo.png" alt="starcraft-logo">
-                        <video loop playsinline preload="metadata">
-                            <source src="assets/starcraft-cinematic.mp4" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="game-info">
-                        <h3 class="game-title">Starcraft: Dominion</h3>
-                        <p class="game-description">Enter the war-torn universe of StarCraft in an entirely new way. Experience an open-world sci-fi shooter set in the legendary Koprulu Sector, where humanity faces terrifying threats and interstellar conflict. Explore dangerous worlds, uncover a gripping story, and fight for survival in the next evolution of the StarCraft universe.
-                        </p>
-                        <ul class="game-tags">
-                            <li class="tag">Open World</li>
-                            <li class="tag">Sci-fi</li>
-                            <li class="tag">RPG</li>
-                            <li class="tag">Action</li>
-                            <li class="tag">Exploration</li>
-                            <li class="tag">Adventure</li>
-                            <li class="tag">Story Rich</li>
-                            <li class="tag">Single Player</li>
-                        </ul>
-                        <p class="game-status">Spring / Q2 2030</p>
-                    </div>
-                </article>
+            <div class="carousel-wrapper">
+                <div class="slides-wrapper">
+                    <article class="slide-container">
+                        <div class="game-icon">
+                            <img src="assets/starcraft-logo.png" alt="starcraft-logo">
+                            <video loop playsinline preload="metadata">
+                                <source src="assets/starcraft-cinematic.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <div class="game-info">
+                            <h3 class="game-title">Starcraft: Dominion</h3>
+                            <p class="game-description">Enter the war-torn universe of StarCraft in an entirely new way. Experience an open-world sci-fi shooter set in the legendary Koprulu Sector, where humanity faces terrifying threats and interstellar conflict. Explore dangerous worlds, uncover a gripping story, and fight for survival in the next evolution of the StarCraft universe.
+                            </p>
+                            <ul class="game-tags">
+                                <li class="tag">Open World</li>
+                                <li class="tag">Sci-fi</li>
+                                <li class="tag">RPG</li>
+                                <li class="tag">Action</li>
+                                <li class="tag">Exploration</li>
+                                <li class="tag">Adventure</li>
+                                <li class="tag">Story Rich</li>
+                                <li class="tag">Single Player</li>
+                            </ul>
+                            <p class="game-status">Spring / Q2 2030</p>
+                        </div>
+                    </article>
 
-                <article class="slide-container">
-                    <div class="game-icon">
-                        <img src="assets/l4d2-outbreak.jpeg" alt="l4d2-logo">
-                        <video loop playsinline preload="metadata">
-                            <!-- <source src="assets/l4d2-intro.mp4" type="video/mp4"> -->
-                            <source src="assets/l4d2-intro-low.mp4" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="game-info">
-                        <h3 class="game-title">Left for Dead 2: Outbreak</h3>
-                        <p class="game-description">Experience Left 4 Dead 2 like never before with Outbreak, a free 64-bit engine overhaul built to push the limits of the classic co-op zombie shooter. Featuring expanded engine capabilities, improved stability, DirectX 11 support, and extensive modding possibilities, Outbreak brings new life to the original experience while preserving its familiar gameplay and compatibility with existing content.</p>
-                        <ul class="game-tags">
-                            <li class="tag">Zombies</li>
-                            <li class="tag">Co-op</li>
-                            <li class="tag">FPS</li>
-                            <li class="tag">Action</li>
-                            <li class="tag">Survival</li>
-                            <li class="tag">Moddable</li>
-                            <li class="tag">Gore</li>
-                            <li class="tag">Horror</li>
-                        </ul>
-                        <p class="game-status">Winter / Q1 2027</p>
-                    </div>
-                </article>
+                    <article class="slide-container">
+                        <div class="game-icon">
+                            <img src="assets/l4d2-outbreak.jpeg" alt="l4d2-logo">
+                            <video loop playsinline preload="metadata">
+                                <!-- <source src="assets/l4d2-intro.mp4" type="video/mp4"> -->
+                                <source src="assets/l4d2-intro-low.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <div class="game-info">
+                            <h3 class="game-title">Left for Dead 2: Outbreak</h3>
+                            <p class="game-description">Experience Left 4 Dead 2 like never before with Outbreak, a free 64-bit engine overhaul built to push the limits of the classic co-op zombie shooter. Featuring expanded engine capabilities, improved stability, DirectX 11 support, and extensive modding possibilities, Outbreak brings new life to the original experience while preserving its familiar gameplay and compatibility with existing content.</p>
+                            <ul class="game-tags">
+                                <li class="tag">Zombies</li>
+                                <li class="tag">Co-op</li>
+                                <li class="tag">FPS</li>
+                                <li class="tag">Action</li>
+                                <li class="tag">Survival</li>
+                                <li class="tag">Moddable</li>
+                                <li class="tag">Gore</li>
+                                <li class="tag">Horror</li>
+                            </ul>
+                            <p class="game-status">Winter / Q1 2027</p>
+                        </div>
+                    </article>
 
-                <article class="slide-container">
-                    <div class="game-icon">
-                        <img src="assets/gta6-logo.avif" alt="gta6-logo">
-                        <video loop playsinline preload="metadata">
-                            <!-- <source src="assets/gta6-trailer.mkv" type="video/x-matroska"> -->
-                            <source src="assets/gta6-trailer-low.mp4" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="game-info">
-                        <h3 class="game-title">Grand Theft Auto VI</h3>
-                        <p class="game-description">Welcome to Leonida, home to the neon-soaked streets of Vice City. Follow Jason and Lucia as they navigate a dangerous criminal underworld, caught in a conspiracy that stretches across the state. Explore a massive open world, experience an action-packed criminal adventure, and discover how far trust and ambition can take you.
-                        </p>
-                        <ul class="game-tags">
-                            <li class="tag">Open World</li>
-                            <li class="tag">Crime</li>
-                            <li class="tag">Action</li>
-                            <li class="tag">Adventure</li>
-                            <li class="tag">Third-person</li>
-                            <li class="tag">Story Rich</li>
-                            <li class="tag">Sandbox</li>
-                        </ul>
-                        <p class="game-status">Summer / Q3 2027</p>
-                    </div>
-                </article>
+                    <article class="slide-container">
+                        <div class="game-icon">
+                            <img src="assets/gta6-logo.avif" alt="gta6-logo">
+                            <video loop playsinline preload="metadata">
+                                <!-- <source src="assets/gta6-trailer.mkv" type="video/x-matroska"> -->
+                                <source src="assets/gta6-trailer-low.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <div class="game-info">
+                            <h3 class="game-title">Grand Theft Auto VI</h3>
+                            <p class="game-description">Welcome to Leonida, home to the neon-soaked streets of Vice City. Follow Jason and Lucia as they navigate a dangerous criminal underworld, caught in a conspiracy that stretches across the state. Explore a massive open world, experience an action-packed criminal adventure, and discover how far trust and ambition can take you.
+                            </p>
+                            <ul class="game-tags">
+                                <li class="tag">Open World</li>
+                                <li class="tag">Crime</li>
+                                <li class="tag">Action</li>
+                                <li class="tag">Adventure</li>
+                                <li class="tag">Third-person</li>
+                                <li class="tag">Story Rich</li>
+                                <li class="tag">Sandbox</li>
+                            </ul>
+                            <p class="game-status">Summer / Q3 2027</p>
+                        </div>
+                    </article>
+                </div>
+                <button class="slide-button prev" aria-label="Previous">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button class="slide-button next" aria-label="Next">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
             </div>
             <div class="dots-wrapper"></div>
-            
-            <button class="slide-button prev" aria-label="Previous">
-                <i class="fa-solid fa-chevron-left"></i>
-            </button>
-            
-            <button class="slide-button next" aria-label="Next">
-                <i class="fa-solid fa-chevron-right"></i>
-            </button>
         </section>
 
         <main>
+            <div class="content-wrapper">
+                <section class="intro">
+                    <h3>THE #1 HUB FOR NERDY CREATORS ALIKE</h3>
+                    <br>
+                    <p>A hub for all things nerdy — from upcoming game releases and indie gems to game modding and development. Explore moddable games, experiment with game engines, discover new tools, and uncover the creativity behind the games we love. Whether you're here to discover, tinker, or create, there's always something worth exploring.</p>
+                    <br>
+                    <p>NERDCorp is where creativity meets community. A place for nerds, gamers, developers, and creators to share their ideas, showcase their games, mods, and projects, and let the world see what they can create. Connect with like-minded people, exchange knowledge, learn new skills, and find inspiration from others. No matter what you're passionate about, nerdCorp gives you a place to express yourself, share your work, and be part of something bigger.</p>
+                </section>
+ 
+                <div class="entries-container">
+                    <article class="game-entry">
+                        <img src="assets/content/left4meow.gif" class="thumbnail">
+                        <div class="info">
+                            <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3829022697"
+                                target="_blank">Left4Meow
+                            </a>
+                            <p>
+                                A cat companion that follows you through every campaign.
+                                Only works on local servers.
+                                Requires all players to have the addon installed.
+                                The host gets one automatically, everyone else calls theirs with !cat, and from then on it comes back on every map (until they type !catbye).
+                            </p>
+                        </div>
+                        <img src="assets/content/l4d2-logo.png" class="game" title="Left4Dead2">
+                    </article>
+
+                    <article class="game-entry">
+                        <img src="assets/content/calamity-logo.png" class="thumbnail">
+                        <div class="info">
+                            <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072"
+                                target="_blank">Calamity Mod
+                            </a>
+                            <p>
+                                The Calamity Mod is a vast content mod that creates a new and refreshing experience for Terraria!
+                                With this mod comes a slew of new bosses, unique and challenging difficulty modes, over two thousand new items, new NPCs, and entire new biomes to explore! Calamity also massively expands the endgame of Terraria, creating an entirely original, intense experience for players to enjoy.
+                            </p>
+                        </div>
+                        <img src="assets/content/terraria-logo.webp" class="game" title="Terraria">
+                    </article>
+                    
+                    <article class="game-entry">
+                        <img src="assets/content/calamityFables-logo.jpg" class="thumbnail">
+                        <div class="info">
+                            <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3449156562"
+                                target="_blank">Calamity Fables
+                            </a>
+                            <p>
+                                Calamity Fables is a new standalone ground-up reimagining of the popular Calamity Mod. It's made by a group of former developers, including the previous lead artist, as well as other familiar faces in the community. We hope to add ideas that we (the former developers) couldn't see through during our time developing Calamity.
+                            </p>
+                        </div>
+                        <img src="assets/content/terraria-logo.webp" class="game" title="Terraria">
+                    </article>
+
+                    <!-- <article class="game-entry"> -->
+                    <!--     <img src="" class="thumbnail"> -->
+                    <!--     <div class="info"> -->
+                    <!--         <a href="" -->
+                    <!--            target="_blank"> -->
+                    <!--         </a> -->
+                    <!--         <p> -->
+                    <!--         </p> -->
+                    <!--     </div> -->
+                    <!--     <img src="" class="game" title=""> -->
+                    <!-- </article> -->
+
+                    <!-- <article class="game-entry"> -->
+                    <!--     <img src="" class="thumbnail"> -->
+                    <!--     <div class="info"> -->
+                    <!--         <a href="" -->
+                    <!--            target="_blank"> -->
+                    <!--         </a> -->
+                    <!--         <p> -->
+                    <!--         </p> -->
+                    <!--     </div> -->
+                    <!--     <img src="" class="game" title=""> -->
+                    <!-- </article> -->
+                </div>
+
+                <aside>
+                    <h2>Popular Games<h2>
+                    <div class="container">
+                        <article class="content">
+                            <img src="assets/l4d2-outbreak.jpeg" title="Left4Dead2">
+                        </article>
+                        
+                        <article class="content">
+                            <img src="assets/content/cs2-logo.webp" title="CS2">
+                        </article>
+                        
+                        <article class="content">
+                            <img src="assets/content/dota2-logo.jpg" title="DOTA2">
+                        </article>
+                    </div>
+                </aside>
+            </div>
         </main>
 
+
         <footer>
-            <div class="corp">
+            <div class="corp-wrapper">
                 <div class="corp-logo">LOGO</div>
-                <div class="social-wrapper">
+                <div class="social-container">
                     <a href="discord" aria-label="Discord">
                         <i class="fa-brands fa-discord"></i>
                     </a>
@@ -250,6 +342,9 @@
                     </a>
                     <a href="reddit" aria-label="Reddit">
                         <i class="fa-brands fa-reddit-alien"></i>
+                    </a>
+                    <a href="bluesky" aria-label="Bluesky">
+                        <i class="fa-brands fa-bluesky"></i>
                     </a>
                 </div>
             </div>

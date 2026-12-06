@@ -146,7 +146,7 @@ function startDying()
 }
 
 // === SOCIAL MEDIA BUTTON ===
-document.querySelectorAll(".social-wrapper a").forEach((link) =>
+document.querySelectorAll(".social-container a").forEach((link) =>
 {
     const icon = link.querySelector("i");
 
