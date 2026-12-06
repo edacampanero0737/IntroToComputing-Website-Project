@@ -773,10 +773,10 @@ main {}
 
 .tooltiptext
 {
-    visibility:hidden;
     opacity:0;
+    pointer-events:none;
     position:absolute;
-    bottom:80%;
+    bottom:calc(80% + 8px);
     right:0;
     background-color:#131111;
     color:#f0714f;
@@ -787,15 +787,27 @@ main {}
     padding:5px 10px;
     border-radius:6px;
     white-space:nowrap;
-    pointer-events:none;
     z-index:10;
-    transition:opacity 0.25s ease-in-out;
+    transform:translateY(4px);
+    transition:opacity 0.25s ease-in-out, transform 0.25s ease-in-out;
 }
+
+.tooltiptext::after
+{
+    content:"";
+    position:absolute;
+    top:100%;
+    right:18px;
+    border-width:6px;
+    border-style:solid;
+    border-color:#f0714f transparent transparent transparent;
+}
+
 
 .tooltip-container:hover .tooltiptext
 {
-    visibility: visible;
-    opacity: 1;
+    transform:translateY(0);
+    opacity:1;
 }
 .game
 {

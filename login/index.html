@@ -1,61 +1,214 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="en">
     <head>
-        <meta charset="utf-8"/>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-        <link rel="stylesheet" href="login.css"/>
-        <script src="login.js" defer></script>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Join NERDCorp</title>
+
+        <link rel="stylesheet" href="../assets/fontawesome-free-7.3.1-web/css/all.css">
+        <link rel="stylesheet" href="login.css">
+        <script type="module" src="login.js"></script>
     </head>
-
     <body>
-        <form class="user-login">
-            <h1>Login</h1>
-            <div class="input-username">
-                <div class="input-wrapper">
-                    <label for="username">Username</label>
-                    <input
-                        type="text"
-                        id="username"
-                        name="username"
-                        placeholder=""
-                        autocomplete="username"
-                    >
-                    <button type="button" class="username-clear" aria-label="Clear Username">
-                        <svg viewBox="0 0 24 24">
-                            <line x1="6" y1="6" x2="18" y2="18"/>
-                            <line x1="18" y1="6" x2="6" y2="18"/>
-                        </svg>
-                    </button>
-                    <p>12 characters long</p>
-                </div>
-            </div>
+        <main class="auth-wrapper">
 
-            <div class="input-password">
-                <div class="input-wrapper">
-                    <label for="password">Password</label>
-                    <input
-                        type="text"
-                        id="password"
-                        name="password"
-                        placeholder=""
-                        autocomplete="password"
-                    >
-                    <button type="button" class="password-clear" aria-label="Clear Password">
-                        <svg viewBox="0 0 24 24">
-                            <line x1="6" y1="6" x2="18" y2="18"/>
-                            <line x1="18" y1="6" x2="6" y2="18"/>
-                        </svg>
+            <!-- WELCOME -->
+            <section class="auth-card" id="view-welcome">
+                <p class="auth-eyebrow">Join NERDCorp</p>
+                <h1 class="auth-title">Make an account</h1>
+                <p class="auth-sub">No email, no password. It takes about a minute.</p>
+
+                <ul class="feature-list">
+                    <li class="feature">
+                        <span class="feature-icon feature-orange"><i class="fa-solid fa-key"></i></span>
+                        <div>
+                            <h2>Your account is 12 words</h2>
+                            <p>We make a 12-word phrase right here in your browser. That phrase is your account.</p>
+                        </div>
+                    </li>
+                    <li class="feature">
+                        <span class="feature-icon feature-green"><i class="fa-solid fa-shield-halved"></i></span>
+                        <div>
+                            <h2>We never see it</h2>
+                            <p>Only your public key reaches us, so there's nothing to leak and nothing to reset.</p>
+                        </div>
+                    </li>
+                    <li class="feature">
+                        <span class="feature-icon feature-yellow"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                        <div>
+                            <h2>Lose it? Ask us</h2>
+                            <p>If you lose it, ask in our Discord server and staff can reset it. You'll save it and check it in the next steps.</p>
+                        </div>
+                    </li>
+                </ul>
+
+                <button type="button" class="btn btn-primary" id="create-account">Create account</button>
+
+                <div class="divider"><span>Already have one?</span></div>
+
+                <div class="btn-row">
+                    <button type="button" class="btn btn-secondary" id="discord-signin">
+                        <i class="fa-brands fa-discord"></i> Sign in with Discord
                     </button>
-                    <p>8 alphanumeric characters</p>
+                    <button type="button" class="btn btn-secondary" id="show-signin">
+                        <i class="fa-solid fa-key"></i> Use my 12 words
+                    </button>
                 </div>
-            </div>
-            <div class="user-buttons">
-                <button type="button" class="back"  aria-label="Back">Back</button>
-                <button type="button" class="login" aria-label="Login">Login</button>
-            </div>
-        </form>
+            </section>
+
+            <!-- SIGN IN -->
+            <section class="auth-card" id="view-signin" hidden>
+                <form id="signin-form">
+                    <p class="auth-eyebrow">Sign in</p>
+                    <h1 class="auth-title">Sign in</h1>
+                    <p class="auth-sub">Enter your username and your 12-word recovery phrase.</p>
+
+                    <label for="username" class="field-label">Username</label>
+                    <div class="input-group">
+                        <span class="input-prefix">@</span>
+                        <input type="text" id="username" name="username"
+                               placeholder="your_name" autocomplete="username">
+                    </div>
+
+                    <label for="phrase" class="field-label">Recovery phrase</label>
+                    <textarea id="phrase" name="phrase" rows="3"
+                              placeholder="word1 word2 word3 ... word12"
+                              autocomplete="off" spellcheck="false"></textarea>
+                    <p class="hint" id="word-count">0 of 12 words</p>
+
+                    <div class="actions">
+                        <button type="button" class="btn-text" id="signin-back">Back</button>
+                        <button type="submit" class="btn btn-primary btn-small" id="signin-button" disabled>Sign in</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- CREATE ACCOUNT: 4 STEPS -->
+            <section class="auth-card" id="view-create" hidden>
+                <div class="progress" aria-hidden="true">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+
+                <!-- Step 1: house rules -->
+                <div class="step" data-step="1">
+                    <p class="auth-eyebrow">Step 1 of 4</p>
+                    <h1 class="auth-title">House rules</h1>
+                    <p class="auth-sub">Short version: be decent. These cover comments, requests and votes.</p>
+
+                    <div class="rules-box" tabindex="0">
+                        <h2>Respect and community</h2>
+                        <ul>
+                            <li>Treat every member with basic respect. Disagreement is fine; personal attacks, insults, and harassment are not.</li>
+                            <li>No hate speech, slurs, or content targeting people based on race, gender, nationality, religion, sexuality, or disability.</li>
+                            <li>Do not threaten, intimidate, dox, or solicit personal information about other users.</li>
+                            <li>Impersonating staff, moderators, or other community members is a permanent ban offense.</li>
+                        </ul>
+                        <br>
+                        <h2>Comments</h2>
+                        <ul>
+                            <li>Keep comments relevant to the game, post, or topic you're discussing. This isn't a general chat.</li>
+                            <li>No spam, flooding, or copy-pasting the same message across multiple places.</li>
+                            <li>External links are permitted only if they genuinely help other users. Ads, referral schemes, and suspicious links are not allowed.</li>
+                            <li>Use the Requests board and Discord to report broken games or ask for support, not the comment section.</li>
+                        </ul>
+                        <br>
+                        <h2>Reporting and moderation</h2>
+                        <ul>
+                            <li>Use the report feature for genuine rule violations only. Filing false or malicious reports is itself a violation.</li>
+                            <li>Moderators may remove or hide content at their discretion, without notice or explanation.</li>
+                            <li>Do not argue or relitigate moderation decisions in public comments. Contact staff via Discord if you have a legitimate concern.</li>
+                        </ul>
+                        <br>
+                    </div>
+
+                    <label class="check-row">
+                        <input type="checkbox" id="rules-ok">
+                        <span>I've read these and I'll stick to them</span>
+                    </label>
+
+                    <div class="actions">
+                        <button type="button" class="btn-text" data-back>Back</button>
+                        <button type="button" class="btn btn-primary btn-small" data-next disabled>Continue</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: username -->
+                <div class="step" data-step="2" hidden>
+                    <p class="auth-eyebrow">Step 2 of 4</p>
+                    <h1 class="auth-title">Pick a username</h1>
+                    <p class="auth-sub">It shows on your comments and requests, and it can't be changed later.</p>
+
+                    <div class="input-group">
+                        <span class="input-prefix">@</span>
+                        <input type="text" id="new-username" placeholder="your_name"
+                               autocomplete="off" maxlength="20" spellcheck="false"
+                               aria-label="Username">
+                        <span class="spinner" id="username-spinner" hidden></span>
+                    </div>
+                    <p class="hint" id="username-hint">3–20 characters: lowercase letters, digits, and underscores.</p>
+
+                    <div class="actions">
+                        <button type="button" class="btn-text" data-back>Back</button>
+                        <button type="button" class="btn btn-primary btn-small" data-next disabled>Continue</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: save the 12 words -->
+                <div class="step" data-step="3" hidden>
+                    <p class="auth-eyebrow">Step 3 of 4</p>
+                    <h1 class="auth-title">Save your 12 words</h1>
+                    <p class="auth-sub">This phrase is your account. Write it down or keep it in a password manager.</p>
+
+                    <div class="warning-box">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <div>
+                            <h2>This is the only way back in</h2>
+                            <p>Clear your browser or switch devices without it and the account is gone for good. To reset it, ask in our Discord server.</p>
+                        </div>
+                    </div>
+
+                    <ol class="word-grid" id="word-grid"></ol>
+
+                    <div class="btn-row-left">
+                        <button type="button" class="btn btn-secondary btn-small" id="copy-words">
+                            <i class="fa-regular fa-copy"></i> Copy
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-small" id="save-words">
+                            <i class="fa-solid fa-download"></i> Save as file
+                        </button>
+                    </div>
+                    <p class="hint">Don't screenshot it or send it to anyone.</p>
+
+                    <label class="check-row">
+                        <input type="checkbox" id="saved-ok">
+                        <span>I saved these words somewhere safe</span>
+                    </label>
+
+                    <div class="actions">
+                        <button type="button" class="btn-text" data-back>Back</button>
+                        <button type="button" class="btn btn-primary btn-small" data-next disabled>Continue</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: check you saved it -->
+                <div class="step" data-step="4" hidden>
+                    <p class="auth-eyebrow">Step 4 of 4</p>
+                    <h1 class="auth-title">Check you saved it</h1>
+                    <p class="auth-sub">Type these words from your phrase. It makes sure you can actually get back in later.</p>
+
+                    <div class="check-grid" id="check-grid"></div>
+                    <p class="hint error" id="check-error" hidden>Those don't match. Check your saved words and try again.</p>
+
+                    <div class="actions">
+                        <button type="button" class="btn-text" id="show-again">Show the words again</button>
+                        <button type="button" class="btn btn-primary btn-small" id="check-button" disabled>Check</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
     </body>
-
-    <footer>
-    </footer>
 </html>
