@@ -676,6 +676,40 @@ main {}
     flex-direction:column;
     gap:10px;
 }
+.entries-tabs
+{
+    display:flex;
+    gap:10px;
+}
+
+.tab-button
+{
+    padding:8px 20px;
+    font-family:"font-shansans", sans-serif;
+    font-weight:bold;
+    color:white;
+    background-color:#1f1d1d;
+    border:2px solid transparent;
+    border-radius:8px;
+    cursor:pointer;
+    transition:color 0.4s ease-in-out,
+               border-color 0.4s ease-in-out;
+}
+.tab-button:hover {color:#f0714f;}
+.tab-button.active
+{
+    color:#f0714f;
+    border-color:#f0714f;
+}
+
+.entries-panel
+{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+.entries-panel[hidden] {display:none;}
+
 .game-entry
 {
     display:grid;
@@ -726,9 +760,45 @@ main {}
     color:white;
 }
 
-.game
+.tooltip-container
 {
     grid-area:game;
+    position:relative;
+    width:100%;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.tooltiptext
+{
+    visibility:hidden;
+    opacity:0;
+    position:absolute;
+    bottom:80%;
+    right:0;
+    background-color:#131111;
+    color:#f0714f;
+    border:1px solid #f0714f;
+    font-family:"font-shansans", sans-serif;
+    font-size:0.75rem;
+    font-weight:bold;
+    padding:5px 10px;
+    border-radius:6px;
+    white-space:nowrap;
+    pointer-events:none;
+    z-index:10;
+    transition:opacity 0.25s ease-in-out;
+}
+
+.tooltip-container:hover .tooltiptext
+{
+    visibility: visible;
+    opacity: 1;
+}
+.game
+{
     width:100%;
     height:100%;
     object-fit:contain;

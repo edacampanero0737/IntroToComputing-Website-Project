@@ -236,76 +236,110 @@
                 </section>
  
                 <div class="entries-container">
-                    <article class="game-entry">
-                        <img src="assets/content/left4meow.gif" class="thumbnail">
-                        <div class="info">
-                            <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3829022697"
-                                target="_blank">Left4Meow
-                            </a>
-                            <p>
-                                A cat companion that follows you through every campaign.
-                                Only works on local servers.
-                                Requires all players to have the addon installed.
-                                The host gets one automatically, everyone else calls theirs with !cat, and from then on it comes back on every map (until they type !catbye).
-                            </p>
-                        </div>
-                        <img src="assets/content/l4d2-logo.png" class="game" title="Left4Dead2">
-                    </article>
+                    <div class="entries-tabs" role="tablist">
+                        <button type="button"
+                                class="tab-button active"
+                                role="tab"
+                                aria-selected="true"
+                                data-target="panel-mods">Mods
+                        </button>
+                        <button type="button"
+                                class="tab-button"
+                                role="tab"
+                                aria-selected="false"
+                                data-target="panel-games">Games
+                        </button>
+                    </div>
+                    <div class="entries-panel" id="panel-mods" role="tabpanel">
+                        <article class="game-entry">
+                            <img src="assets/content/left4meow.gif" class="thumbnail">
+                            <div class="info">
+                                <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3829022697"
+                                    target="_blank">Left4Meow
+                                </a>
+                                <p>
+                                    A cat companion that follows you through every campaign.
+                                    Only works on local servers.
+                                    Requires all players to have the addon installed.
+                                    The host gets one automatically, everyone else calls theirs with !cat, and from then on it comes back on every map (until they type !catbye).
+                                </p>
+                            </div>
+                            <div class="tooltip-container">
+                                <img src="assets/content/l4d2-logo.png" class="game" title="Left4Dead2">
+                                <span class="tooltiptext">Left4Dead2</span>
+                            </div>
+                        </article>
 
-                    <article class="game-entry">
-                        <img src="assets/content/calamity-logo.png" class="thumbnail">
-                        <div class="info">
-                            <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072"
-                                target="_blank">Calamity Mod
-                            </a>
-                            <p>
-                                The Calamity Mod is a vast content mod that creates a new and refreshing experience for Terraria!
-                                With this mod comes a slew of new bosses, unique and challenging difficulty modes, over two thousand new items, new NPCs, and entire new biomes to explore! Calamity also massively expands the endgame of Terraria, creating an entirely original, intense experience for players to enjoy.
-                            </p>
-                        </div>
-                        <img src="assets/content/terraria-logo.webp" class="game" title="Terraria">
-                    </article>
-                    
-                    <article class="game-entry">
-                        <img src="assets/content/calamityFables-logo.jpg" class="thumbnail">
-                        <div class="info">
-                            <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3449156562"
-                                target="_blank">Calamity Fables
-                            </a>
-                            <p>
-                                Calamity Fables is a new standalone ground-up reimagining of the popular Calamity Mod. It's made by a group of former developers, including the previous lead artist, as well as other familiar faces in the community. We hope to add ideas that we (the former developers) couldn't see through during our time developing Calamity.
-                            </p>
-                        </div>
-                        <img src="assets/content/terraria-logo.webp" class="game" title="Terraria">
-                    </article>
+                        <article class="game-entry">
+                            <img src="assets/content/calamity-logo.png" class="thumbnail">
+                            <div class="info">
+                                <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2824688072"
+                                    target="_blank">Calamity Mod
+                                </a>
+                                <p>
+                                    The Calamity Mod is a vast content mod that creates a new and refreshing experience for Terraria!
+                                    With this mod comes a slew of new bosses, unique and challenging difficulty modes, over two thousand new items, new NPCs, and entire new biomes to explore! Calamity also massively expands the endgame of Terraria, creating an entirely original, intense experience for players to enjoy.
+                                </p>
+                            </div>
+                            <div class="tooltip-container">
+                                <img src="assets/content/terraria-logo.webp" class="game" title="Terraria">
+                                <span class="tooltiptext">Terraria</span>
+                            </div>
+                        </article>
+                        
+                        <article class="game-entry">
+                            <img src="assets/content/calamityFables-logo.jpg" class="thumbnail">
+                            <div class="info">
+                                <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3449156562"
+                                    target="_blank">Calamity Fables
+                                </a>
+                                <p>
+                                    Calamity Fables is a new standalone ground-up reimagining of the popular Calamity Mod. It's made by a group of former developers, including the previous lead artist, as well as other familiar faces in the community. We hope to add ideas that we (the former developers) couldn't see through during our time developing Calamity.
+                                </p>
+                            </div>
+                            <div class="tooltip-container">
+                                <img src="assets/content/terraria-logo.webp" class="game">
+                                <span class="tooltiptext">Terraria</span>
+                            </div>
+                        </article>
 
-                    <!-- <article class="game-entry"> -->
-                    <!--     <img src="" class="thumbnail"> -->
-                    <!--     <div class="info"> -->
-                    <!--         <a href="" -->
-                    <!--            target="_blank"> -->
-                    <!--         </a> -->
-                    <!--         <p> -->
-                    <!--         </p> -->
-                    <!--     </div> -->
-                    <!--     <img src="" class="game" title=""> -->
-                    <!-- </article> -->
+                        <!-- <article class="game-entry"> -->
+                        <!--     <img src="" class="thumbnail"> -->
+                        <!--     <div class="info"> -->
+                        <!--         <a href="" -->
+                        <!--            target="_blank"> -->
+                        <!--         </a> -->
+                        <!--         <p> -->
+                        <!--         </p> -->
+                        <!--     </div> -->
+                        <!--     <img src="" class="game" title=""> -->
+                        <!-- </article> -->
 
-                    <!-- <article class="game-entry"> -->
-                    <!--     <img src="" class="thumbnail"> -->
-                    <!--     <div class="info"> -->
-                    <!--         <a href="" -->
-                    <!--            target="_blank"> -->
-                    <!--         </a> -->
-                    <!--         <p> -->
-                    <!--         </p> -->
-                    <!--     </div> -->
-                    <!--     <img src="" class="game" title=""> -->
-                    <!-- </article> -->
+                        <!-- <article class="game-entry"> -->
+                        <!--     <img src="" class="thumbnail"> -->
+                        <!--     <div class="info"> -->
+                        <!--         <a href="" -->
+                        <!--            target="_blank"> -->
+                        <!--         </a> -->
+                        <!--         <p> -->
+                        <!--         </p> -->
+                        <!--     </div> -->
+                        <!--     <img src="" class="game" title=""> -->
+                        <!-- </article> -->
+                    </div>
+                    <div class="entries-panel" id="panel-games" role="tabpanel" hidden>
+                        <article class="game-entry">
+                            <img src="assets/content/terraria-logo.jpg" class="thumbnail">
+                            <div class="info">
+                                <a href="#" target="_blank">Terraria</a>
+                                <p>Dig, fight, explore, build.</p>
+                            </div>
+                        </article>
+                    </div>
                 </div>
 
                 <aside>
-                    <h2>Popular Games<h2>
+                    <h2>Popular Games</h2>
                     <div class="container">
                         <article class="content">
                             <img src="assets/l4d2-outbreak.jpeg" title="Left4Dead2">

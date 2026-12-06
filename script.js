@@ -160,3 +160,25 @@ document.querySelectorAll(".social-container a").forEach((link) =>
         link.classList.remove("bouncing");
     });
 });
+
+// === ENTRY TABS ===
+const tabButtons = document.querySelectorAll(".tab-button");
+const entryPanels = document.querySelectorAll(".entries-panel");
+
+tabButtons.forEach((tab) =>
+{
+    tab.addEventListener("click", () =>
+    {
+        tabButtons.forEach((t) =>
+        {
+            const isActive = t === tab;
+            t.classList.toggle("active", isActive);
+            t.setAttribute("aria-selected", isActive);
+        });
+
+        entryPanels.forEach((panel) =>
+        {
+            panel.hidden = panel.id !== tab.dataset.target;
+        });
+    });
+});
