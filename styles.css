@@ -17,7 +17,7 @@ h1, h2, h3, h4, h5, h6
 @font-face
 {
     font-family:"font-dmsans";
-    src:url("/fonts/DM_Sans/DMSans-VariableFont_opsz,wght.ttf") format("truetype");
+    src:url("fonts/DM_Sans/DMSans-VariableFont_opsz,wght.ttf") format("truetype");
     font-weight:normal;
     font-style:normal;
 }
@@ -25,7 +25,7 @@ h1, h2, h3, h4, h5, h6
 @font-face
 {
     font-family:"font-shansans";
-    src:url("/fonts/ShantellSans-Regular.ttf") format("truetype");
+    src:url("fonts/ShantellSans-Regular.ttf") format("truetype");
     font-weight:normal;
     font-style:normal;
 }
@@ -409,24 +409,40 @@ header
 /*=====MOBILE UI HEADER=====*/
 @media(max-width:767px)
 {
+    .user-wrapper {min-height:0;}
+
     /*=====NAV=====*/
     .nav-wrapper {border-radius:0;}
-    .mobile-nav  {display:block; padding:0;}
-    .dropdown    {display:none;}
+    .mobile-nav
+    {
+        display:block;
+        min-height:44px;
+        padding:0 8px;
+    }
+    .dropdown {display:none;}
     .nav-list-container
     {
         display:none;
         position:absolute;
         top:100%;
         left:0;
+        right:0;
         flex-direction:column;
-        align-items:flex-start;
-        padding:10px;
-        background-color:cyan;
+        gap:0;
+        padding:6px 10px 10px;
+        background-color:var(--dropdown-bgc);
+        border:1px solid #2b2929;
+        border-top:none;
+        border-radius:0 0 12px 12px;
         z-index:100;
     }
     .nav-list-container.open {display:flex;}
-    .nav-link      {background-color:black;}
+    .nav-item {width:100%;}
+    .nav-link
+    {
+        width:100%;
+        min-height:44px;
+    }
 
     /*=====ANIMATED SEARCHBAR=====*/
     .search-wrapper      {width:150px;}
@@ -611,10 +627,11 @@ body
 /*MOBILE*/
 @media (max-width:767px)
 {
-    .carousel-wrapper {grid-template-columns:1fr; gap:0; }
-    .slides-wrapper   {grid-column:1; }
+    .upcoming-games {padding:8px;}
+    .carousel-wrapper {grid-template-columns:1fr; gap:0;}
+    .slides-wrapper   {grid-column:1;}
     .slide-container  {grid-template-columns:1fr;}
-    .slide-button     {display:none; }
+    .slide-button     {display:none;}
 
     .game-icon,
     .game-info
@@ -627,8 +644,16 @@ body
         height:auto;
         aspect-ratio:16/9;
     }
-    .game-info {flex:1;}
 
+    .game-info {padding:14px;}
+    .game-info .game-title
+    {
+        font-size:1.4rem;
+        text-align:center;
+    }
+    .game-info .game-description {font-size:0.9rem;}
+    .game-status {font-size:0.85rem;}
+    .dot {height:8px;}
 }
 
 /*=====MAIN=====*/
@@ -821,12 +846,47 @@ main {}
 {
     .content-wrapper
     {
-        grid-template-columns:1fr;
+        grid-template-columns:minmax(0, 1fr);
         grid-template-areas:
             "intro"
             "article";
     }
-    .content-wrapper > aside {display:none;}
+    .intro {padding:14px;}
+
+    .entries-container
+    {
+        min-height:0;
+        padding:8px;
+    }
+    .tab-button
+    {
+        flex:1;
+        padding:8px 10px;
+    }
+
+    .game-entry
+    {
+        grid-template-columns:64px minmax(0, 1fr);
+        grid-template-areas:
+            "thumbnail info"
+            "thumbnail game";
+        align-items:start;
+        min-height:0;
+    }
+    .thumbnail
+    {
+        align-self:start;
+        width:64px;
+        height:64px;
+        object-fit:cover;
+        border-radius:6px;
+    }
+    .tooltip-container
+    {
+        justify-self:end;
+        width:40px;
+        height:40px;
+    }
 }
 
 /*ASIDE*/
@@ -864,6 +924,12 @@ main {}
     width:10vw;
     height:15vh;
     background-color:#1f1d1d;
+}
+
+/*MOBILE ASIDE (must come after the aside rules above)*/
+@media (max-width:767px)
+{
+    .content-wrapper > aside {display:none;}
 }
 
 /*=============*
@@ -1092,21 +1158,24 @@ footer > div
 {
     footer
     {
-        grid-template-columns:1fr;
-        gap:20px;
-        height:auto;
+        grid-template-columns:minmax(0, 1fr);
+        gap:10px;
     }
-    .corp {min-height:100px;}
-    .corp-logo,
-    .social-container
+    .corp-logo
     {
+        flex:none;
         min-height:60px;
     }
-
-    .email-wrapper,
-    .legal-wrapper
+    .social-container
     {
-        width:100%;
-        min-height:150px;
+        flex:none;
+        flex-wrap:wrap;
+        min-height:60px;
+    }
+    .social-container a {font-size:1.75rem;}
+    .legal ul
+    {
+        flex-wrap:wrap;
+        gap:6px 12px;
     }
 }
